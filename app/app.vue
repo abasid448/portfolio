@@ -1,6 +1,7 @@
 <template>
   <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+    <IconSprite />
+    <div id="scroll-progress" />
+    <!-- TheHeader, HeroSection, TheFooter added in later tasks -->
   </div>
 </template>
