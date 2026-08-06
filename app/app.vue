@@ -9,6 +9,7 @@ const { scrolled, progress, showBackToTop } = useScrollState()
     <main>
       <HeroSection />
       <AboutSection />
+      <SkillsSection />
     </main>
     <TheFooter />
     <BackToTop :show="showBackToTop" />
