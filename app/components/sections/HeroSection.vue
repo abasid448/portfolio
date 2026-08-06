@@ -28,7 +28,7 @@ const { text: typedText } = useTypedText([
           Available for opportunities
         </span>
 
-        <h1 class="reveal font-display font-bold text-[clamp(2.6rem,6.4vw,4.7rem)] leading-[1.02] tracking-[-0.03em] mb-[18px]">
+        <h1 data-delay="1" class="reveal font-display font-bold text-[clamp(2.6rem,6.4vw,4.7rem)] leading-[1.02] tracking-[-0.03em] mb-[18px]">
           Hi, I'm Abdul Basid<br />
           <span
             class="bg-clip-text text-transparent"
@@ -36,17 +36,17 @@ const { text: typedText } = useTypedText([
           >Android Developer</span>
         </h1>
 
-        <p class="reveal font-display text-[clamp(1.1rem,2.4vw,1.6rem)] text-muted min-h-[1.6em] mb-[22px]">
+        <p data-delay="2" class="reveal font-display text-[clamp(1.1rem,2.4vw,1.6rem)] text-muted min-h-[1.6em] mb-[22px]">
           <span class="text-text">{{ typedText }}</span><span class="inline-block w-[3px] h-[1.05em] bg-gold ml-0.5 align-text-bottom animate-pulse" />
         </p>
 
-        <p class="reveal text-muted text-[1.05rem] max-w-[520px] mb-8">
+        <p data-delay="3" class="reveal text-muted text-[1.05rem] max-w-[520px] mb-8">
           I build production mobile apps with Kotlin and Jetpack Compose — currently the sole developer
           architecting Deelo's native Android app end-to-end, while also shipping React/Next.js web consoles
           and a Node.js GraphQL backend.
         </p>
 
-        <div class="reveal flex flex-wrap gap-3.5 mb-[34px]">
+        <div data-delay="4" class="reveal flex flex-wrap gap-3.5 mb-[34px]">
           <a
             href="#projects"
             class="inline-flex items-center gap-2.5 px-[26px] py-[13px] rounded-full font-display font-semibold text-[0.94rem]"
@@ -63,7 +63,7 @@ const { text: typedText } = useTypedText([
           </a>
         </div>
 
-        <div class="reveal flex gap-3">
+        <div data-delay="5" class="reveal flex gap-3">
           <a href="https://github.com/abasid448" target="_blank" rel="noopener" aria-label="GitHub" class="w-11 h-11 grid place-items-center border border-border rounded-xl text-muted hover:text-gold-2 hover:border-gold transition-colors">
             <svg width="20" height="20"><use href="#i-github" /></svg>
           </a>
@@ -79,7 +79,7 @@ const { text: typedText } = useTypedText([
         </div>
       </div>
 
-      <div class="reveal relative flex justify-center" style="perspective: 900px">
+      <div data-delay="2" class="reveal relative flex justify-center" style="perspective: 900px">
         <div class="relative w-[min(340px,80%)] aspect-[4/5] rounded-3xl overflow-hidden border border-gold-line shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
           <img
             src="https://res.cloudinary.com/f9elij5b/image/upload/f_auto,q_auto/v1783626932/abdulbasid_grwfgx.png"
