@@ -2,6 +2,7 @@
 defineProps<{
   scrolled: boolean
   progress: number
+  activeId: string
 }>()
 
 const navOpen = ref(false)
@@ -45,7 +46,8 @@ function closeNav() {
           v-for="link in navLinks"
           :key="link.href"
           :href="link.href"
-          class="px-[15px] py-2 text-[0.9rem] font-display text-muted rounded-full hover:text-text transition-colors"
+          class="px-[15px] py-2 text-[0.9rem] font-display rounded-full transition-colors"
+          :class="link.href.slice(1) === activeId ? 'text-text' : 'text-muted hover:text-text'"
         >
           {{ link.label }}
         </a>
