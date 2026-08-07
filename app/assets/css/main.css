@@ -99,3 +99,51 @@
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(14px, -20px); }
 }
+
+.cursor-dot, .cursor-ring { display: none; }
+body.has-cursor { cursor: none; }
+body.has-cursor a,
+body.has-cursor button,
+body.has-cursor input,
+body.has-cursor textarea,
+body.has-cursor [data-tilt] {
+  cursor: none;
+}
+body.has-cursor .cursor-dot,
+body.has-cursor .cursor-ring {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  transition: width 0.25s var(--ease-brand), height 0.25s var(--ease-brand),
+    background-color 0.25s var(--ease-brand), border-color 0.25s var(--ease-brand), opacity 0.25s var(--ease-brand);
+}
+.cursor-ring.is-hover {
+  width: 54px;
+  height: 54px;
+  background: rgba(198, 161, 91, 0.08);
+  border-color: var(--color-gold);
+}
+.cursor-ring.is-down {
+  width: 26px;
+  height: 26px;
+}
+@media (hover: none), (pointer: coarse) {
+  body.has-cursor { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+}

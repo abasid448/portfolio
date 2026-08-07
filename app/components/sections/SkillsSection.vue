@@ -65,7 +65,7 @@ function onHover(id: string) {
             <span
               v-for="skill in activeCategory.skills"
               :key="skill.name"
-              class="group relative inline-flex items-center gap-2.5 text-[0.98rem] text-muted hover:text-gold-2 transition-colors cursor-default"
+              class="skill-tag group relative inline-flex items-center gap-2.5 text-[0.98rem] text-muted hover:text-gold-2 transition-colors cursor-default"
             >
               <span class="w-[5px] h-[5px] rounded-full bg-gold opacity-40 group-hover:opacity-100 group-hover:scale-[1.7] transition-all" />
               {{ skill.name }}
