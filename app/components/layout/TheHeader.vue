@@ -17,6 +17,9 @@ const navLinks = [
 function closeNav() {
   navOpen.value = false
 }
+
+const headerRef = useTemplateRef<HTMLElement>('header')
+useMagnetic(headerRef)
 </script>
 
 <template>
@@ -26,6 +29,7 @@ function closeNav() {
   />
 
   <header
+    ref="header"
     class="fixed top-0 left-0 right-0 z-[900] transition-all duration-300"
     :class="scrolled ? 'py-[11px] bg-[rgba(9,9,11,0.94)] border-b border-border' : 'py-5 border-b border-transparent'"
   >
@@ -55,6 +59,7 @@ function closeNav() {
 
       <a
         href="#contact"
+        data-magnetic
         class="hidden md:inline-flex ml-2.5 items-center gap-2.5 px-[26px] py-[13px] rounded-full font-display font-semibold text-[0.94rem]"
         style="background: linear-gradient(120deg, #c6a15b 0%, #e2c98f 45%, #c7cad1 100%); color: #16130c"
       >

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const rootRef = useTemplateRef<HTMLElement>('root')
 useScrollReveal(rootRef)
+useTiltEffect(rootRef)
 
 const facts = [
   { k: 'Name', v: 'Abdul Basid' },
@@ -24,6 +25,7 @@ const { display: stat4 } = useCountUp(stat4Ref, 15, '+')
   <section id="about" ref="root" class="py-[120px] relative">
     <div class="max-w-[1160px] mx-auto px-6 grid md:grid-cols-[0.9fr_1.1fr] gap-14 items-start">
       <div
+        data-tilt
         class="reveal font-mono bg-gradient-to-b from-[#131316] to-[#0f0f12] border border-gold-line rounded-[18px] overflow-hidden shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]"
         aria-hidden="true"
       >

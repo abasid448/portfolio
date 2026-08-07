@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const rootRef = useTemplateRef<HTMLElement>('root')
 useScrollReveal(rootRef)
+useMagnetic(rootRef)
 
 const { text: typedText } = useTypedText([
   'Kotlin & Jetpack Compose',
@@ -49,6 +50,7 @@ const { text: typedText } = useTypedText([
         <div data-delay="4" class="reveal flex flex-wrap gap-3.5 mb-[34px]">
           <a
             href="#projects"
+            data-magnetic
             class="inline-flex items-center gap-2.5 px-[26px] py-[13px] rounded-full font-display font-semibold text-[0.94rem]"
             style="background: linear-gradient(120deg, #c6a15b 0%, #e2c98f 45%, #c7cad1 100%); color: #16130c"
           >
@@ -57,6 +59,7 @@ const { text: typedText } = useTypedText([
           <a
             href="/Abdul_Basid_Resume.pdf"
             download
+            data-magnetic
             class="inline-flex items-center gap-2.5 px-[26px] py-[13px] rounded-full font-display font-semibold text-[0.94rem] border border-border-strong text-text"
           >
             Download CV <svg width="18" height="18"><use href="#i-download" /></svg>

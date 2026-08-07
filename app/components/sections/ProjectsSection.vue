@@ -3,6 +3,7 @@ import { projects } from '~/data/projects'
 
 const rootRef = useTemplateRef<HTMLElement>('root')
 useScrollReveal(rootRef)
+useTiltEffect(rootRef)
 </script>
 
 <template>
@@ -19,6 +20,7 @@ useScrollReveal(rootRef)
         <article
           v-for="project in projects"
           :key="project.title"
+          data-tilt
           class="reveal relative bg-surface border border-border rounded-[18px] p-[30px] overflow-hidden transition-colors hover:border-gold-line"
         >
           <div class="flex items-center justify-between mb-4">
