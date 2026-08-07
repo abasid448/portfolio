@@ -6,6 +6,7 @@ const { activeId } = useScrollSpy(['hero', 'about', 'skills', 'experience', 'pro
 <template>
   <div>
     <IconSprite />
+    <CustomCursor />
     <TheHeader :scrolled="scrolled" :progress="progress" :active-id="activeId" />
     <main>
       <HeroSection />
