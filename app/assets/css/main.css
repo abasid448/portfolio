@@ -95,11 +95,6 @@
 .reveal[data-delay="4"] { transition-delay: 0.32s; }
 .reveal[data-delay="5"] { transition-delay: 0.4s; }
 
-@keyframes float {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(14px, -20px); }
-}
-
 .cursor-dot, .cursor-ring { display: none; }
 body.has-cursor { cursor: none; }
 body.has-cursor a,

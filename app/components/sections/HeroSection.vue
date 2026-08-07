@@ -98,12 +98,6 @@ const { text: typedText } = useTypedText([
             class="w-full h-full object-cover"
           />
         </div>
-        <div class="absolute top-[14%] -left-[6%] bg-[#161513] border border-gold-line rounded-2xl px-3.5 py-2.5 text-[0.82rem] font-semibold flex items-center gap-2 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)] animate-[float_6s_ease-in-out_infinite]">
-          <span class="text-gold font-display">&lt;/&gt;</span> Kotlin · Compose
-        </div>
-        <div class="absolute bottom-[12%] -right-[8%] bg-[#161513] border border-gold-line rounded-2xl px-3.5 py-2.5 text-[0.82rem] font-semibold flex items-center gap-2 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)] [animation:float_6s_ease-in-out_infinite_-3s]">
-          <span class="text-gold font-display">1+</span> yr shipping apps
-        </div>
       </div>
     </div>
 
