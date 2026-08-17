@@ -3,9 +3,14 @@ const rootRef = useTemplateRef<HTMLElement>('root')
 useScrollReveal(rootRef)
 useMagnetic(rootRef)
 
-const visualRef = useTemplateRef<HTMLElement>('visual')
-const portraitRef = useTemplateRef<HTMLElement>('portrait')
-usePointerTilt3D(visualRef, portraitRef)
+const canvasRef = useTemplateRef<HTMLElement>('canvas')
+const layerRef = useTemplateRef<HTMLElement>('layer')
+useIconParallax(canvasRef, layerRef, 8, 1.06)
+
+// Superellipse |x|^4 + |y|^4 = 1 — the squircle behind Android's adaptive-icon
+// mask. One point list drives both the clip and the visible outline.
+const SQUIRCLE
+  = '1.0000,0.5000 0.9995,0.6279 0.9979,0.6806 0.9952,0.7208 0.9914,0.7544 0.9866,0.7835 0.9806,0.8093 0.9735,0.8325 0.9653,0.8536 0.9559,0.8727 0.9454,0.8901 0.9335,0.9060 0.9204,0.9204 0.9060,0.9335 0.8901,0.9454 0.8727,0.9559 0.8536,0.9653 0.8325,0.9735 0.8093,0.9806 0.7835,0.9866 0.7544,0.9914 0.7208,0.9952 0.6806,0.9979 0.6279,0.9995 0.5000,1.0000 0.3721,0.9995 0.3194,0.9979 0.2792,0.9952 0.2456,0.9914 0.2165,0.9866 0.1907,0.9806 0.1675,0.9735 0.1464,0.9653 0.1273,0.9559 0.1099,0.9454 0.0940,0.9335 0.0796,0.9204 0.0665,0.9060 0.0546,0.8901 0.0441,0.8727 0.0347,0.8536 0.0265,0.8325 0.0194,0.8093 0.0134,0.7835 0.0086,0.7544 0.0048,0.7208 0.0021,0.6806 0.0005,0.6279 0.0000,0.5000 0.0005,0.3721 0.0021,0.3194 0.0048,0.2792 0.0086,0.2456 0.0134,0.2165 0.0194,0.1907 0.0265,0.1675 0.0347,0.1464 0.0441,0.1273 0.0546,0.1099 0.0665,0.0940 0.0796,0.0796 0.0940,0.0665 0.1099,0.0546 0.1273,0.0441 0.1464,0.0347 0.1675,0.0265 0.1907,0.0194 0.2165,0.0134 0.2456,0.0086 0.2792,0.0048 0.3194,0.0021 0.3721,0.0005 0.5000,0.0000 0.6279,0.0005 0.6806,0.0021 0.7208,0.0048 0.7544,0.0086 0.7835,0.0134 0.8093,0.0194 0.8325,0.0265 0.8536,0.0347 0.8727,0.0441 0.8901,0.0546 0.9060,0.0665 0.9204,0.0796 0.9335,0.0940 0.9454,0.1099 0.9559,0.1273 0.9653,0.1464 0.9735,0.1675 0.9806,0.1907 0.9866,0.2165 0.9914,0.2456 0.9952,0.2792 0.9979,0.3194 0.9995,0.3721'
 
 const { text: typedText } = useTypedText([
   'Kotlin & Jetpack Compose',
@@ -86,17 +91,61 @@ const { text: typedText } = useTypedText([
         </div>
       </div>
 
-      <div data-delay="2" ref="visual" class="reveal relative flex justify-center" style="perspective: 900px">
-        <div
-          ref="portrait"
-          class="relative w-[min(340px,80%)] aspect-[4/5] rounded-3xl overflow-hidden border border-gold-line shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)] transition-transform duration-200"
-          style="transform-style: preserve-3d"
-        >
-          <img
-            src="https://res.cloudinary.com/f9elij5b/image/upload/f_auto,q_auto/v1783626932/abdulbasid_grwfgx.png"
-            alt="Portrait of Abdul Basid"
-            class="w-full h-full object-cover"
-          />
+      <div data-delay="2" class="reveal relative flex justify-center">
+        <div ref="canvas" class="group relative w-[min(340px,82%)] aspect-square">
+          <svg width="0" height="0" class="absolute" aria-hidden="true">
+            <defs>
+              <clipPath id="hero-squircle" clipPathUnits="objectBoundingBox">
+                <polygon :points="SQUIRCLE" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div class="absolute inset-0 [filter:drop-shadow(0_26px_44px_rgba(0,0,0,0.72))]">
+            <div class="absolute inset-0 [clip-path:url(#hero-squircle)]">
+              <img
+                ref="layer"
+                src="https://res.cloudinary.com/f9elij5b/image/upload/f_auto,q_auto/v1783626932/abdulbasid_grwfgx.png"
+                alt="Portrait of Abdul Basid"
+                class="w-full h-full object-cover [object-position:50%_0%] scale-[1.06] will-change-transform transition-transform duration-[600ms] ease-[cubic-bezier(0.22,0.7,0.2,1)]"
+              />
+            </div>
+          </div>
+
+          <!-- Adaptive-icon construction guides: layer bounds and safe zone -->
+          <svg
+            viewBox="0 0 1 1"
+            preserveAspectRatio="none"
+            class="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+            aria-hidden="true"
+          >
+            <polygon
+              :points="SQUIRCLE"
+              fill="none"
+              stroke="rgba(198,161,91,0.42)"
+              stroke-width="1"
+              vector-effect="non-scaling-stroke"
+            />
+            <g class="opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+              <circle
+                cx="0.5"
+                cy="0.5"
+                r="0.5"
+                fill="none"
+                stroke="rgba(199,202,209,0.3)"
+                stroke-width="1"
+                stroke-dasharray="3 5"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M0.02,0.11 L0.02,0.02 L0.11,0.02 M0.89,0.02 L0.98,0.02 L0.98,0.11 M0.98,0.89 L0.98,0.98 L0.89,0.98 M0.11,0.98 L0.02,0.98 L0.02,0.89"
+                fill="none"
+                stroke="rgba(198,161,91,0.55)"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </g>
+          </svg>
         </div>
       </div>
     </div>
