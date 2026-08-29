@@ -142,3 +142,30 @@ body.has-cursor .cursor-ring {
   body.has-cursor { cursor: auto; }
   .cursor-dot, .cursor-ring { display: none !important; }
 }
+
+/* The hero photo has no container, border or shape - it simply dissolves into
+   the page on every side. The inner box is locked to the image's own ratio so
+   these gradients fade the picture's real edges, not letterbox space.
+   The two axes are masked on separate nested elements on purpose: combining
+   both gradients on one element requires mask-composite, whose standard
+   `intersect` and legacy `-webkit-mask-composite: source-in` are not
+   interchangeable and break in exactly one browser.
+   Hand-written rather than Tailwind arbitrary values because Lightning CSS
+   targets Chrome 111+/Safari 16.4+ and will not emit the -webkit- twins that
+   Chrome 111-119 and Safari 15.x still need. */
+.portrait-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.22) 13%, rgba(0, 0, 0, 0.82) 31%, #000 46%, #000 62%, rgba(0, 0, 0, 0.82) 78%, rgba(0, 0, 0, 0.22) 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.22) 13%, rgba(0, 0, 0, 0.82) 31%, #000 46%, #000 62%, rgba(0, 0, 0, 0.82) 78%, rgba(0, 0, 0, 0.22) 91%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.portrait-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 9%, rgba(0, 0, 0, 0.85) 24%, #000 40%, #000 66%, rgba(0, 0, 0, 0.85) 82%, rgba(0, 0, 0, 0.25) 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 9%, rgba(0, 0, 0, 0.85) 24%, #000 40%, #000 66%, rgba(0, 0, 0, 0.85) 82%, rgba(0, 0, 0, 0.25) 93%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
