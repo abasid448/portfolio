@@ -1,60 +1,118 @@
-# Abdul Basid — Portfolio
+<div align="center">
 
-Personal portfolio site for Abdul Basid (Android Developer), built with Nuxt 4, TypeScript, and Tailwind CSS v4.
+# Abdul Basid
 
-## Tech Stack
+**Android Developer — Kotlin, Jetpack Compose, and everything the app talks to.**
 
-- **Nuxt 4** — static generation (`nuxi generate`), no server required
-- **TypeScript** throughout — components, composables, data files
-- **Tailwind CSS v4** via the official `@tailwindcss/vite` plugin — CSS-first theming, no `tailwind.config.js`
-- **EmailJS** — client-side contact form, no backend
+A personal portfolio built as a statically generated Nuxt site: no server, no database, no CMS.
+Just typed content, a handful of composables, and one CSS file that owns the whole design system.
 
-## Project Structure
+[![Nuxt](https://img.shields.io/badge/Nuxt-4.5-00DC82?logo=nuxtdotjs&logoColor=white)](https://nuxt.com)
+[![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Static](https://img.shields.io/badge/deploy-static-c6a15b)](#deployment)
 
-```
-app/
-  components/
-    layout/      TheHeader, TheFooter
-    sections/    HeroSection, AboutSection, SkillsSection, ExperienceSection, ProjectsSection, ContactSection
-    ui/          IconSprite, BackToTop, CustomCursor, SectionHeading
-  composables/   Reusable browser-interaction logic (scroll reveal, scroll spy, tilt, magnetic hover, custom cursor, typed text, count-up, contact form)
-  data/          Typed content: skills.ts, experience.ts, projects.ts
-  assets/css/    Tailwind entry point + design tokens (main.css)
-  app.vue        Root component
-public/          Static passthrough files (favicon, resume PDF, Google site verification)
-```
+</div>
 
-## Development
+---
+
+## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Opens on `http://localhost:3000`.
+Requires **Node 22.19+ or 24.11+** (Nuxt 4's engine range).
 
-## Production Build
+## Scripts
+
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Dev server with HMR on port 3000 |
+| `npm run generate` | Prerenders the whole site to `.output/public` |
+| `npm run preview` | Serves the production build locally |
+| `npm run build` | Server build — not used here; this site ships static |
+| `npx nuxi typecheck` | Full `vue-tsc` pass over components, composables and data |
+
+## How it's put together
+
+```
+app/
+├── app.vue                 Root component — mounts the shell, owns page-wide scroll state
+├── assets/css/main.css     Tailwind entry + every design token. The whole visual system.
+├── components/
+│   ├── layout/             TheHeader, TheFooter
+│   ├── sections/           One file per section of the page
+│   └── ui/                 IconSprite, SectionHeading, BackToTop, CustomCursor
+├── composables/            One browser behaviour per file, reusable anywhere
+└── data/                   Typed content: skills.ts, experience.ts, projects.ts
+public/                     Served verbatim: résumé PDF, favicon, robots.txt, site verification
+```
+
+Three ideas do most of the work:
+
+**Content is data, not markup.** Skills, experience and projects live in typed `.ts` files and render
+through `v-for`. Adding a project is one object in `data/projects.ts` — you never touch a template.
+
+**Behaviour is composables.** Each browser interaction is a single file with a single job —
+`useScrollReveal`, `useScrollSpy`, `useTiltEffect`, `useMagnetic`, `useCountUp`, `useTypedText`,
+`useCustomCursor`, `useScrollState`, `useContactForm`. They return reactive state and clean up after
+themselves, and every motion-related one checks `prefers-reduced-motion` and pointer type before it
+does anything.
+
+**Design lives in tokens.** `main.css` declares the palette, type and easing as Tailwind v4 `@theme`
+tokens, so `bg-gold` and `text-muted` resolve from one place. There is no `tailwind.config.js` —
+v4 is CSS-first.
+
+```
+#0a0a0c  bg          #ece9e3  text        #c6a15b  gold
+#141416  surface     #a7a39a  muted       #e2c98f  gold-2
+#0e0e11  bg-2        #6f6b62  faint       #c7cad1  silver
+```
+
+## Deployment
 
 ```bash
-npx nuxi generate    # builds to .output/public
-npx nuxi preview     # preview the static build locally
+npm run generate     # → .output/public
 ```
 
-Deployable to any static host (Netlify, Vercel, GitHub Pages) — `.output/public` is the full site, no Node server needed.
+That directory is the entire site — prerendered HTML, hashed assets, nothing else required. Drop it
+on Netlify, Vercel, Cloudflare Pages, GitHub Pages, or any bucket that can serve files. No Node
+process runs in production.
 
-## Contact Form (EmailJS)
+## Contact form
 
-The contact form sends messages via EmailJS — no backend. Configuration lives in `app/composables/useContactForm.ts`.
+Messages go through **EmailJS** directly from the browser — no backend, no serverless function.
+One submit fires two emails: a notification to the inbox, and an auto-reply to the sender. If EmailJS
+is unreachable or unconfigured, it degrades to opening the visitor's own mail client via `mailto:`.
 
-On submit, it fires two emails through one EmailJS service:
-- **Notification** → site owner (contains the visitor's message)
-- **Auto-reply** → the visitor (confirmation "thank you" message)
+Config lives at the top of `app/composables/useContactForm.ts`. To point it at a different account:
 
-If EmailJS isn't configured or a send fails, it falls back to opening the visitor's mail client via `mailto:`.
+1. Create a service at [emailjs.com](https://www.emailjs.com) → note the **Service ID**.
+2. Create two templates, notification and auto-reply → note both **Template IDs**. Each should
+   reference `{{name}}`, `{{email}}`, `{{message}}`, `{{reply_to}}`, `{{to_email}}`, `{{title}}`.
+3. Copy the **Public Key** from Account → General.
+4. Update `EMAILJS_CONFIG` with those four values.
+5. Under Account → Security, add your domain to **Allowed Origins** and turn on rate limiting.
 
-To reconfigure (e.g. for a fork, or rotating keys):
-1. Create a free account at [emailjs.com](https://www.emailjs.com) and connect an email service — note the **Service ID**.
-2. Create two templates (notification + auto-reply) in the EmailJS dashboard — note each **Template ID**. Both templates should reference these variables: `{{name}}`, `{{email}}`, `{{message}}`, `{{reply_to}}`, `{{to_email}}`, `{{title}}`.
-3. Copy your **Public Key** from Account → General.
-4. Update the `EMAILJS_CONFIG` object at the top of `app/composables/useContactForm.ts` with the new `publicKey`, `serviceId`, `templateId`, and `autoReplyTemplateId`.
-5. (Recommended) In EmailJS: Account → Security, add your domain to "Allowed Origins" and enable rate-limiting so the public key can't be abused.
+> The EmailJS public key is meant to be public — that's how their browser SDK works. The allowlist
+> in step 5 is what actually stops it being used from anywhere else, so don't skip it.
+
+## Accessibility & motion
+
+Every animation is opt-out. `prefers-reduced-motion: reduce` collapses transition and animation
+durations globally, and the pointer-driven effects — tilt, magnetic hover, custom cursor — additionally
+require `(hover: hover) and (pointer: fine)`, so they never activate on touch. Focus rings are
+preserved and the custom cursor falls back to the native one on any coarse pointer.
+
+---
+
+<div align="center">
+
+**[theabdulbasid@gmail.com](mailto:theabdulbasid@gmail.com)** · [LinkedIn](https://www.linkedin.com/in/abdul-bazzi) · [GitHub](https://github.com/abasid448)
+
+<sub>Built in Kerala.</sub>
+
+</div>
