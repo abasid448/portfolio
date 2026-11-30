@@ -74,13 +74,31 @@ v4 is CSS-first.
 
 ## Deployment
 
+Hosted on **Vercel**, connected to this repository through its GitHub integration. Every push to
+`master` deploys to production; every other branch gets its own preview URL.
+
+The project settings that matter (Settings → Build and Deployment):
+
+| Setting | Value |
+| :--- | :--- |
+| Framework Preset | Nuxt.js |
+| Root Directory | *empty* — the repository root |
+| Build Command | `npm run generate` |
+| Output Directory | default (override off) |
+
+`npm run generate` is what keeps the deploy static. On Vercel, Nitro detects the platform and picks
+its `vercel-static` preset, writing prerendered HTML to `.vercel/output/static` with no serverless
+functions. Leaving the Build Command at the preset's default would run `nuxt build` instead and ship
+a server.
+
+Anywhere else, the same command works without Vercel:
+
 ```bash
 npm run generate     # → .output/public
 ```
 
-That directory is the entire site — prerendered HTML, hashed assets, nothing else required. Drop it
-on Netlify, Vercel, Cloudflare Pages, GitHub Pages, or any bucket that can serve files. No Node
-process runs in production.
+That directory is the entire site — prerendered HTML, hashed assets, nothing else required — so any
+static host or file bucket can serve it. No Node process runs in production.
 
 ## Contact form
 
