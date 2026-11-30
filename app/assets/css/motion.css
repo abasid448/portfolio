@@ -1,0 +1,103 @@
+/*
+  Motion. Every rule here is progressive enhancement: the default state is complete and
+  visible, and `prefers-reduced-motion: reduce` turns all of it off (see base.css).
+*/
+
+/* Page navigation: a short crossfade via the View Transitions API (Nuxt app.viewTransition). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-standard);
+}
+
+/* Shared elements (e.g. the Exeglyph frame and its page header) morph a little slower. */
+::view-transition-group(*) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-emphasis);
+}
+
+/*
+  Section entrance: only for elements marked [data-reveal] (rails and figures), only where
+  scroll-driven animations exist, only when motion is welcome. Elements already past their
+  entry range when the page loads simply render finished.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+  Trace bars draw in from their start time, staggered, each time their panel is shown
+  (an element's animations restart when it goes from display:none to displayed).
+  Not scroll-linked: a half-drawn bar would misstate a duration.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .trace-bar {
+    transform-origin: left center;
+    animation: bar-grow var(--dur-slow) var(--ease-standard) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Disclosure rows open smoothly where the browser can animate to `auto`. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) {
+    details.disclosure {
+      interpolate-size: allow-keywords;
+    }
+
+    details.disclosure::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--dur-base) var(--ease-standard),
+        content-visibility var(--dur-base) allow-discrete;
+    }
+
+    details.disclosure[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* Overlays (native <dialog>): fade and rise on open where @starting-style is supported. */
+.overlay {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    overlay var(--dur-fast) allow-discrete,
+    display var(--dur-fast) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+}
+
+.overlay:not([open]) {
+  opacity: 0;
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "ab." monogram: two geometric bowls with their stems, and the brass full stop (square, as Geist draws it). -->
+  <style>
+    .bg { fill: #111110; }
+    .ink { stroke: #f0eee8; }
+    .dot { fill: #c6a46c; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f3f1eb; }
+      .ink { stroke: #161513; }
+      .dot { fill: #7a5a22; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <g class="ink" fill="none" stroke-width="5" stroke-linecap="butt">
+    <circle cx="19" cy="37.5" r="8" />
+    <path d="M27 28.5v18" />
+    <path d="M34 17v29.5" />
+    <circle cx="42" cy="37.5" r="8" />
+  </g>
+  <rect class="dot" x="50" y="40.5" width="6" height="6" />
+</svg>

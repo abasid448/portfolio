@@ -1,62 +1,36 @@
-export interface TimelineItem {
-  when: string
-  title: string
-  org: string
-  points: string[]
-}
+import type { TimelineEntry } from '~/types/content'
 
-export interface TimelineColumn {
-  icon: string
-  heading: string
-  items: TimelineItem[]
-}
-
-export const experienceColumns: TimelineColumn[] = [
+export const timeline: readonly TimelineEntry[] = [
   {
-    icon: 'i-briefcase',
-    heading: 'Experience',
-    items: [
-      {
-        when: 'Mar 2024 — Present',
-        title: 'Android Developer',
-        org: 'Deelo · Early-Stage Startup',
-        points: [
-          "Sole developer and owner of Deelo's native Android app — architecting a multi-module, Clean Architecture codebase for customer, agent, freelancer and shop flows with Kotlin, Compose, Hilt and Apollo GraphQL.",
-          'Built and shipped production React/Next.js web consoles — Agent Admin Dashboard and Onboarding portal — with Apollo Client and real-time graphql-ws subscriptions.',
-          'Contributed to the Node.js GraphQL backend (Express + Apollo, MongoDB, Redis) with JWT + RBAC auth, Razorpay/Cashfree payments and push notifications.',
-          'Delivered an SEO-optimized marketing landing page with rich motion design, plus the cross-platform customer app.',
-        ],
-      },
-      {
-        when: 'Sep 2022 — Dec 2023',
-        title: 'Android Development Intern',
-        org: 'Brototype · Kottayam',
-        points: [
-          'Intensive hands-on training in Android development, Kotlin and software fundamentals — the foundation for building production apps.',
-        ],
-      },
+    start: '2024-03',
+    title: 'Android Developer',
+    org: 'Deelo · early-stage startup',
+    kind: 'work',
+    points: [
+      "Sole developer and owner of Deelo's native Android app: a multi-module Clean Architecture codebase for customer, agent, freelancer and shop flows, in Kotlin, Compose, Hilt and Apollo GraphQL.",
+      'Built and shipped the production web consoles, the Agent Admin Dashboard and the onboarding portal, in React and Next.js with Apollo Client and real-time graphql-ws subscriptions.',
+      'Contributed to the Node.js GraphQL backend (Express, Apollo, MongoDB, Redis): JWT and RBAC auth, Razorpay and Cashfree payments, push notifications.',
+      'Delivered the SEO-optimised marketing landing page and contributed to the cross-platform customer app.',
     ],
   },
   {
-    icon: 'i-cap',
-    heading: 'Education',
-    items: [
-      {
-        when: 'Jul 2019 — Jul 2022',
-        title: 'B.Sc. in Computer Science',
-        org: 'College of Applied Sciences (IHRD), Puthuppally',
-        points: [
-          'Core foundations in computer science, data structures and algorithms, and object-oriented programming.',
-        ],
-      },
-      {
-        when: 'Focus areas',
-        title: 'Beyond the classroom',
-        org: 'Self-driven learning',
-        points: [
-          'Deepening Android architecture, real-time GraphQL, and full-stack delivery through shipping real products.',
-        ],
-      },
+    start: '2022-09',
+    end: '2023-12',
+    title: 'Android Development Intern',
+    org: 'Brototype · Kottayam',
+    kind: 'work',
+    points: [
+      'Intensive hands-on training in Android development, Kotlin and software fundamentals.',
+    ],
+  },
+  {
+    start: '2019-07',
+    end: '2022-07',
+    title: 'B.Sc. Computer Science',
+    org: 'College of Applied Sciences (IHRD), Puthuppally',
+    kind: 'education',
+    points: [
+      'Computer science foundations: data structures and algorithms, object-oriented programming.',
     ],
   },
 ]
