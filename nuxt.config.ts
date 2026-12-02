@@ -20,6 +20,9 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  // Off 3000 so it can run beside the other local projects (mumu-apis uses 3000,
+  // deelo-enterprise 3001). `--port` or the PORT variable still override it.
+  devServer: { port: 3002 },
   modules: ['@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
   components: [{ path: '~/components', pathPrefix: false }],

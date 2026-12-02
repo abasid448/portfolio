@@ -21,7 +21,7 @@ Typed content, a small design system in CSS tokens, and an end-to-end suite that
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3002
 ```
 
 Requires **Node 22.19+ or 24.11+** (Nuxt 4's engine range). End-to-end tests use the locally
@@ -31,7 +31,7 @@ installed **Google Chrome**; no browser download is needed.
 
 | Command | What it does |
 | :--- | :--- |
-| `npm run dev` | Dev server with HMR on port 3000. Drafts are visible here |
+| `npm run dev` | Dev server with HMR on port 3002 (set in `nuxt.config.ts`). Drafts are visible here |
 | `npm run generate` | Prerenders the site to `.output/public`. Drafts are excluded |
 | `npm run serve` | Serves `.output/public` on port 4173, with gzip (`BASE_PATH=/portfolio/` mounts it under a sub-path) |
 | `npm run typecheck` | `vue-tsc` over components, composables, data and config |
