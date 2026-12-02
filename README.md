@@ -40,6 +40,7 @@ installed **Google Chrome**; no browser download is needed.
 | `npm run test:e2e` | Generates, then runs the Playwright suite (layout, accessibility, navigation, contact form) |
 | `npm run test:e2e:base` | Generates under `/portfolio/` and runs the smoke, navigation and graph tests there |
 | `npm run brand:assets` | Re-renders `favicon.ico`, `apple-touch-icon.png` and the social cards in `public/og/` |
+| `npm run resume` | Builds `public/Abdul_Basid_Resume.pdf` from `resume/resume.html` (one page, tagged, ATS-friendly) |
 
 Don't run `dev` and `generate` at the same time: they share the `.nuxt` build directory.
 
@@ -86,6 +87,9 @@ command palette and the sitemap. The e2e suite checks that drafts return 404 in 
   renders only when it has blocks. Set `draft: false` when it's ready.
 - **A note:** add an entry to `app/data/notes.ts`. The Notes section and its navigation entry appear
   once one note isn't a draft.
+- **The résumé:** edit `resume/resume.html`, run `npm run resume`, then set `site.resume.detail` in
+  `app/data/site.ts` to the size it prints. The build fails if the résumé grows past one page, and
+  the e2e suite fails if the size label on the site no longer matches the file.
 
 ## Design system
 

@@ -14,6 +14,7 @@
     "test:e2e": "nuxt generate && playwright test",
     "test:e2e:base": "NUXT_APP_BASE_URL=/portfolio/ nuxt generate && E2E_BASE_PATH=/portfolio/ E2E_PORT=4174 playwright test tests/e2e/smoke.spec.ts tests/e2e/navigation.spec.ts tests/e2e/graph.spec.ts",
     "brand:assets": "node scripts/brand-assets.mjs",
+    "resume": "node scripts/build-resume.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

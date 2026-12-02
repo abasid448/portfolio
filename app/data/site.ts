@@ -28,7 +28,7 @@ export const site = {
   resume: {
     path: '/Abdul_Basid_Resume.pdf',
     label: 'Résumé',
-    detail: 'PDF, 293 KB',
+    detail: 'PDF, 144 KB',
   },
   availability: {
     open: true,

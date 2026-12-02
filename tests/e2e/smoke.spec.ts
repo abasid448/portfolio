@@ -60,11 +60,15 @@ test('every internal link and asset on published pages resolves', async ({ page,
   }
 })
 
-test('the résumé downloads as a PDF', async ({ page, request }) => {
+test('the résumé downloads as a PDF, and its size label is current', async ({ page, request }) => {
   await page.goto('')
-  const href = await page.getByRole('link', { name: /Résumé/ }).first().getAttribute('href')
+  const link = page.getByRole('link', { name: /Résumé/ }).first()
+  const href = await link.getAttribute('href')
   expect(href).toBeTruthy()
   const response = await request.get(new URL(href!, page.url()).toString())
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toContain('application/pdf')
+  // The label next to the link ("PDF, 144 KB") must match the file actually served.
+  const kb = Math.round((await response.body()).length / 1024)
+  await expect(link).toContainText(`PDF, ${kb} KB`)
 })
