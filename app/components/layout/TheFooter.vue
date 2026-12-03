@@ -1,29 +1,40 @@
+<script setup lang="ts">
+import { site, profile } from '~/data/site'
+
+const resumeHref = publicPath(site.resume.path)
+const github = profile('github')
+const linkedin = profile('linkedin')
+const shortcut = useShortcutLabel('K')
+const year = new Date().getFullYear()
+</script>
+
 <template>
-  <footer class="border-t border-border pt-[54px] pb-10 mt-[30px] text-center">
-    <div class="max-w-[1160px] mx-auto px-6">
-      <img
-        class="h-[76px] w-auto mx-auto mb-[22px] opacity-95"
-        src="https://res.cloudinary.com/f9elij5b/image/upload/f_auto,q_auto,h_160/logo_ewvjlk"
-        alt="Abdul Basid"
-      />
-    </div>
-    <div class="max-w-[1160px] mx-auto px-6 flex items-center justify-between flex-wrap gap-[18px] mt-[26px]">
-      <p class="text-muted text-[0.9rem]">
-        © {{ new Date().getFullYear() }} Abdul Basid — Built from scratch, now on Nuxt.
-      </p>
-      <div class="flex gap-3">
-        <a href="https://github.com/abasid448" target="_blank" rel="noopener" aria-label="GitHub" class="text-muted hover:text-gold text-[1.25rem] transition-colors">
-          <svg width="20" height="20"><use href="#i-github" /></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/abdul-bazzi" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-muted hover:text-gold text-[1.25rem] transition-colors">
-          <svg width="20" height="20"><use href="#i-linkedin" /></svg>
-        </a>
-        <a href="https://www.instagram.com/abdul_bazzi/" target="_blank" rel="noopener" aria-label="Instagram" class="text-muted hover:text-gold text-[1.25rem] transition-colors">
-          <svg width="20" height="20"><use href="#i-instagram" /></svg>
-        </a>
-        <a href="https://www.facebook.com/abdubazzi/" target="_blank" rel="noopener" aria-label="Facebook" class="text-muted hover:text-gold text-[1.25rem] transition-colors">
-          <svg width="20" height="20"><use href="#i-facebook" /></svg>
-        </a>
+  <footer class="border-t border-line">
+    <div class="page-container page-grid gap-y-12 py-16 md:py-20">
+      <div class="col-span-full md:col-span-4 lg:col-span-5">
+        <Wordmark />
+        <p class="meta mt-3 text-faint">
+          {{ site.location.city }}, {{ site.location.region }} · <LocalTime />
+        </p>
+      </div>
+
+      <nav aria-label="Elsewhere" class="col-span-2 md:col-span-2 lg:col-start-7 lg:col-span-3">
+        <ul class="grid gap-3 text-small">
+          <li><ArrowLink :href="github.href" external>{{ github.label }}</ArrowLink></li>
+          <li><ArrowLink :href="linkedin.href" external>{{ linkedin.label }}</ArrowLink></li>
+          <li><ArrowLink :href="`mailto:${site.email}`">Email</ArrowLink></li>
+          <li><ArrowLink :href="resumeHref" download>{{ site.resume.label }}</ArrowLink></li>
+        </ul>
+      </nav>
+
+      <div class="col-span-2 grid content-start gap-3 text-small md:col-span-2 lg:col-span-3">
+        <a href="#main" class="link-draw justify-self-start text-muted hover:text-fg">Back to top</a>
+        <p class="text-muted">Press <kbd class="meta rounded-sm border border-line px-1.5 py-0.5">{{ shortcut }}</kbd> to jump anywhere.</p>
+      </div>
+
+      <div class="meta col-span-full flex flex-col gap-2 border-t border-line pt-6 text-faint md:flex-row md:justify-between">
+        <p>© {{ year }} {{ site.name }}</p>
+        <p>Set in Geist and Geist Mono. Built with Nuxt, statically generated.</p>
       </div>
     </div>
   </footer>

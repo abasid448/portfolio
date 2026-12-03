@@ -1,94 +1,72 @@
 <script setup lang="ts">
-defineProps<{
-  scrolled: boolean
-  progress: number
-  activeId: string
-}>()
+import { navSections, sectionForPath } from '~/data/navigation'
 
-const navOpen = ref(false)
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-]
+const route = useRoute()
+const activeHomeSection = useActiveSection()
+const current = computed(() => (route.path === '/' ? activeHomeSection.value : (sectionForPath(route.path) ?? '')))
 
-function closeNav() {
-  navOpen.value = false
-}
+const palette = useCommandPalette()
+const shortcut = useShortcutLabel('K')
 
-const headerRef = useTemplateRef<HTMLElement>('header')
-useMagnetic(headerRef)
+// A zero-height marker at the very top of the document: once it leaves the viewport the
+// page has scrolled, and the header gains its hairline. No scroll listener needed.
+const sentinel = useTemplateRef<HTMLElement>('sentinel')
+const scrolled = ref(false)
+let observer: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!sentinel.value || !('IntersectionObserver' in window)) return
+  observer = new IntersectionObserver(([entry]) => {
+    scrolled.value = entry ? !entry.isIntersecting : false
+  })
+  observer.observe(sentinel.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div
-    class="fixed top-0 left-0 h-[3px] z-[1000] transition-[width] duration-100 ease-linear"
-    :style="{ width: `${progress}%`, background: 'linear-gradient(120deg, #c6a15b 0%, #e2c98f 45%, #c7cad1 100%)' }"
-  />
-
+  <div ref="sentinel" class="pointer-events-none absolute top-0 h-px w-px" aria-hidden="true" />
   <header
-    ref="header"
-    class="fixed top-0 left-0 right-0 z-[900] transition-all duration-300"
-    :class="scrolled ? 'py-[11px] bg-[rgba(9,9,11,0.94)] border-b border-border' : 'py-5 border-b border-transparent'"
+    class="sticky top-0 z-30 border-b bg-bg transition-colors duration-(--dur-fast)"
+    :class="scrolled ? 'border-line' : 'border-transparent'"
   >
-    <div class="max-w-[1160px] mx-auto px-6 flex items-center justify-between">
-      <a href="#hero" class="inline-flex items-center gap-3" aria-label="Abdul Basid — home">
-        <img
-          src="https://res.cloudinary.com/f9elij5b/image/upload/f_auto,q_auto,h_120/logo_ewvjlk"
-          alt="Abdul Basid"
-          class="h-[42px] w-auto"
-        />
-        <span class="font-display font-semibold text-[1.05rem] tracking-[0.14em] uppercase hidden sm:inline">
-          Abdul <b class="text-gold">Basid</b>
-        </span>
-      </a>
+    <div class="page-container flex h-(--header-height) items-center justify-between gap-6">
+      <Wordmark />
 
-      <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
-        <a
-          v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          class="px-[15px] py-2 text-[0.9rem] font-display rounded-full transition-colors"
-          :class="link.href.slice(1) === activeId ? 'text-text' : 'text-muted hover:text-text'"
-        >
-          {{ link.label }}
-        </a>
+      <nav aria-label="Primary" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          <li v-for="section in navSections" :key="section.id">
+            <NuxtLink
+              :to="{ path: '/', hash: `#${section.id}` }"
+              :aria-current="current === section.id ? 'true' : undefined"
+              class="relative px-3 py-2 text-small transition-colors duration-(--dur-fast)"
+              :class="current === section.id ? 'text-fg' : 'text-muted hover:text-fg'"
+            >
+              {{ section.label }}
+              <span
+                class="absolute inset-x-3 -bottom-px h-px origin-left bg-accent transition-transform duration-(--dur-base)"
+                :class="current === section.id ? 'scale-x-100' : 'scale-x-0'"
+                aria-hidden="true"
+              />
+            </NuxtLink>
+          </li>
+        </ul>
       </nav>
 
-      <a
-        href="#contact"
-        data-magnetic
-        class="hidden md:inline-flex ml-2.5 items-center gap-2.5 px-[26px] py-[13px] rounded-full font-display font-semibold text-[0.94rem]"
-        style="background: linear-gradient(120deg, #c6a15b 0%, #e2c98f 45%, #c7cad1 100%); color: #16130c"
-      >
-        Let's talk
-      </a>
-
-      <button
-        class="md:hidden flex items-center justify-center w-11 h-11 rounded-xl border border-border-strong text-text text-[1.3rem]"
-        aria-label="Toggle menu"
-        @click="navOpen = !navOpen"
-      >
-        {{ navOpen ? '×' : '☰' }}
-      </button>
+      <div class="flex items-center gap-4 md:gap-5">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          class="hit-area inline-flex items-center gap-2 text-small text-muted transition-colors duration-(--dur-fast) hover:text-fg"
+          @click="palette.show()"
+        >
+          <Icon name="search" />
+          <span>Search</span>
+          <kbd class="meta hidden rounded-sm border border-line px-1.5 py-0.5 text-muted md:inline">{{ shortcut }}</kbd>
+        </button>
+        <div class="hidden md:flex"><ThemeToggle /></div>
+        <MobileMenu class="md:hidden" :current="current" />
+      </div>
     </div>
-
-    <nav
-      v-if="navOpen"
-      class="md:hidden absolute top-[68px] left-4 right-4 flex flex-col gap-1 bg-[rgba(14,14,17,0.98)] border border-border rounded-2xl p-3"
-      aria-label="Primary"
-    >
-      <a
-        v-for="link in navLinks"
-        :key="link.href"
-        :href="link.href"
-        class="px-3.5 py-3 text-[0.9rem] font-display text-muted"
-        @click="closeNav"
-      >
-        {{ link.label }}
-      </a>
-    </nav>
   </header>
 </template>

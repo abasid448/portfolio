@@ -1,25 +1,38 @@
-export function useScrollSpy(ids: string[]) {
-  const activeId = ref('')
+/** The id of the home section currently in view, shared with the header navigation. */
+export function useActiveSection() {
+  return useState<string>('active-section', () => '')
+}
+
+/**
+ * Tracks which of `ids` is crossing a thin band 40% of the way down the viewport.
+ * Writes into shared state under `key`, so another component (the header, a table of
+ * contents) can read it. Resets when the caller unmounts.
+ */
+export function useScrollSpy(ids: readonly string[], key = 'active-section') {
+  const active = useState<string>(key, () => '')
+  let observer: IntersectionObserver | undefined
 
   onMounted(() => {
-    const sections = ids
+    if (!('IntersectionObserver' in window)) return
+    const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null)
 
-    if (!sections.length || !('IntersectionObserver' in window)) return
-
-    const io = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) activeId.value = entry.target.id
-        })
+        for (const entry of entries) {
+          if (entry.isIntersecting) active.value = entry.target.id
+        }
       },
-      { threshold: 0.5, rootMargin: '-20% 0px -40% 0px' },
+      { rootMargin: '-40% 0px -59% 0px', threshold: 0 },
     )
-    sections.forEach((s) => io.observe(s))
-
-    onUnmounted(() => io.disconnect())
+    elements.forEach((el) => observer?.observe(el))
   })
 
-  return { activeId }
+  onBeforeUnmount(() => {
+    observer?.disconnect()
+    active.value = ''
+  })
+
+  return active
 }
