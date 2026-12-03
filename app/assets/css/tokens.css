@@ -1,0 +1,162 @@
+/*
+  Design tokens. The single home for every colour, size, duration and layout measure.
+
+  Three layers:
+  1. Primitives: raw values, named for what they are. Never used by components.
+  2. Semantic tokens: named for what they do, switched per theme.
+  3. The Tailwind mapping (@theme), so utilities like `text-muted` resolve to layer 2.
+
+  Contrast rules are checked by `npm run check:contrast` (scripts/check-contrast.mjs).
+  `--fg-faint` is only ever placed on `--bg`; on `--surface` use `--fg-muted`.
+*/
+
+:root {
+  /* Primitives */
+  --graphite-950: #111110;
+  --graphite-900: #211f1b;
+  --bone-100: #f0eee8;
+  --stone-400: #a19f96;
+  --stone-500: #86847c;
+  --brass-300: #c6a46c;
+  --coral-300: #e89a8c;
+
+  --paper-50: #f3f1eb;
+  --paper-100: #e8e5dc;
+  --ink-950: #161513;
+  --stone-700: #5e5c55;
+  --stone-600: #6b6960;
+  --brass-700: #7a5a22;
+  --coral-700: #a8372b;
+
+  /* Layout */
+  --content-max: 90rem;
+  --page-margin: clamp(1.25rem, 0.5rem + 4vw, 5rem);
+  --gutter: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --grid-cols: 4;
+  --section-space: clamp(6rem, 4rem + 8vw, 12rem);
+  --header-height: 4rem;
+  --measure: 64ch;
+  /* Where the portrait crop centres: on the face, not the frame's middle. */
+  --portrait-focus: 50% 22%;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-page: 320ms;
+  --dur-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.6, 0, 0.2, 1);
+  --stagger: 40ms;
+}
+
+@media (width >= 48rem) {
+  :root { --grid-cols: 8; }
+}
+@media (width >= 64rem) {
+  :root { --grid-cols: 12; }
+}
+
+/* Semantic tokens: dark is the designed default (and what no-JS visitors get). */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--graphite-950);
+  --surface: var(--graphite-900);
+  --fg: var(--bone-100);
+  --fg-muted: var(--stone-400);
+  --fg-faint: var(--stone-500);
+  --accent: var(--brass-300);
+  --accent-contrast: var(--graphite-950);
+  --danger: var(--coral-300);
+  --line: rgb(240 238 232 / 0.1);
+  --line-strong: rgb(240 238 232 / 0.2);
+  --scrim: rgb(17 17 16 / 0.78);
+  --shadow-overlay-color: rgb(0 0 0 / 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--paper-50);
+  --surface: var(--paper-100);
+  --fg: var(--ink-950);
+  --fg-muted: var(--stone-700);
+  --fg-faint: var(--stone-600);
+  --accent: var(--brass-700);
+  --accent-contrast: var(--paper-50);
+  --danger: var(--coral-700);
+  --line: rgb(22 21 19 / 0.12);
+  --line-strong: rgb(22 21 19 / 0.24);
+  --scrim: rgb(243 241 235 / 0.8);
+  --shadow-overlay-color: rgb(22 21 19 / 0.18);
+}
+
+/* Reset Tailwind's defaults so only these tokens exist as utilities. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-display: clamp(3.75rem, 1.2rem + 10.5vw, 11.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.055em;
+  --text-display--font-weight: 600;
+
+  --text-title: clamp(2.5rem, 1.5rem + 4.4vw, 6rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.045em;
+  --text-title--font-weight: 600;
+
+  --text-section: clamp(2rem, 1.35rem + 2.8vw, 3.75rem);
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.035em;
+  --text-section--font-weight: 600;
+
+  --text-heading: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 550;
+
+  --text-lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.015em;
+  --text-lead--font-weight: 450;
+
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.005em;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.02em;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+
+  --shadow-overlay: 0 24px 64px -24px var(--shadow-overlay-color);
+
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-danger: var(--danger);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-scrim: var(--scrim);
+}

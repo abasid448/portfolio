@@ -1,0 +1,43 @@
+/*
+  Geist and Geist Mono, variable weight, Latin subset. SIL Open Font License 1.1
+  (app/assets/fonts/OFL.txt). Self-hosted: Vite fingerprints the files and resolves them
+  against the app base URL, so they work under any deploy path.
+
+  The "Fallback" faces resize local system fonts to Geist's metrics, so the swap from
+  fallback to web font doesn't move text. Measured in Chrome with canvas text metrics
+  (average advance width and font bounding box at 100px); re-measure if the font files change.
+*/
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 102.41%;
+  ascent-override: 98.62%;
+  descent-override: 28.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Menlo"), local("Courier New");
+  size-adjust: 99.66%;
+  ascent-override: 101.35%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
