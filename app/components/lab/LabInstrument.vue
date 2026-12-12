@@ -15,20 +15,20 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]['id']
 
+const screenshot = exeglyph.screenshots[0]
+const screenshotSrc = screenshot ? publicPath(screenshot.src) : undefined
+
 const captions: Record<TabId, string> = {
-  overview: 'Exeglyph’s explorer, browsing its own repository. A real capture from the current build.',
+  overview: `${screenshot?.caption ?? ''} A real capture from the current build.`.trim(),
   graph:
-    'Sample data: a fictional API, labelled the way Exeglyph labels relationships. Not Exeglyph output: its file-level import graph is in progress, and call-level analysis like this is planned.',
+    'Sample data: a fictional API, labelled the way Exeglyph labels relationships. Not Exeglyph output: its file-level import graph works today, and call-level analysis like this is planned.',
   trace:
-    'Sample data: how a traced request will be drawn. Runtime tracing in Exeglyph is planned, not built. Dashed bars are code between observed spans, inferred statically.',
+    'Sample data: a traced request on a fictional API, not Exeglyph output. Runtime tracing in Exeglyph is in progress. Dashed bars are code between observed spans, inferred statically.',
 }
 
 const uid = useId()
 const active = ref<TabId>('overview')
 const tabList = useTemplateRef<HTMLElement>('tabList')
-
-const screenshot = exeglyph.screenshots[0]
-const screenshotSrc = screenshot ? publicPath(screenshot.src) : undefined
 
 function onTabKeydown(event: KeyboardEvent, index: number) {
   const last = tabs.length - 1

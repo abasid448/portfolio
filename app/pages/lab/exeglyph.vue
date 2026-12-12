@@ -86,8 +86,8 @@ usePageSeo({
       <section aria-labelledby="architecture" class="col-span-full lg:col-start-3 lg:col-end-13">
         <h2 id="architecture" class="text-heading">Architecture</h2>
         <p class="measure mt-6 text-muted">
-          A pnpm monorepo. Shared contracts are the only workspace package the web app may import, and ESLint stops it reaching
-          into server code. The server composes the indexer and the analyzer.
+          A pnpm monorepo. The web app may import only the shared contracts and the pure graph package, and ESLint stops it
+          reaching into server code. The server composes the indexer and the analyzer.
         </p>
         <div class="mt-8 grid gap-x-(--gutter) gap-y-8 lg:grid-cols-10">
           <dl class="border-t border-line lg:col-span-6">
